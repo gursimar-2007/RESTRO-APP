@@ -1,6 +1,10 @@
 import random
 import string
 from datetime import datetime
+from database import connect_db
+conn=connect_db()
+if conn.is_connected():
+    print("RESTAURANT DATABASE CONNECTED!")
 class restro:
     def __init__(self):
         self.cart={}
@@ -117,7 +121,7 @@ class restro:
             print("you cart is emptyy")
             return
         self.display_cart()
-        item=input("enter the item you want to remove").lower
+        item=input("enter the item you want to remove").lower()
         if item in self.cart:
             del self.cart[item]
             print(f"{item} has been removed from the cart")
