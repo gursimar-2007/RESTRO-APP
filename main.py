@@ -2,15 +2,8 @@ import random
 import string
 from datetime import datetime
 from database import connect_db
-conn=connect_db()
-if conn.is_connected():
-    print("RESTAURANT DATABASE CONNECTED!")
-cursor=conn.cursor()
-cursor.execute("SELECT * FROM menu")
-result=cursor.fetchall()
-print(result)
-cursor.close()
-conn.close()
+# restaurant=restro()
+
 class restro:
     def __init__(self):
         self.cart={}
@@ -45,6 +38,7 @@ class restro:
             print("="*60)
             for foods,price in food.items():
                 print(f"{foods:<60}: ₹{price:<60}")
+                # cursor.execute(query, (category, item, price))
         print("="*60)
     def id_maker(self):
         id_alpha=random.choice(string.ascii_uppercase)
@@ -160,6 +154,21 @@ class restro:
         print(f"CGST @2.5%: ₹{gst}")
         print(f"SGST @2.5%: ₹{gst}")
         print(f"GRAND TOTAL: ₹{grand_total}")    
-# restaurant = restro()
-# restaurant.display_menu()
-# restaurant.food_cat()
+restaurant = restro()
+restaurant.display_menu()
+restaurant.food_cat()
+conn=connect_db()
+cursor=conn.cursor()
+query="""
+INSERT INTO menu (category, item_name, price)
+VALUES (%s, %s, %s)
+"""
+for category, food in restaurant.food_categories.items():
+    for item, price in food.items():
+        print(category, item, price)
+        cursor.execute(query,(category,item,price))
+conn.commit()
+cursor.execute("SELECT * FROM MENU")
+print(cursor.fetchall())
+cursor.close()
+conn.close()
