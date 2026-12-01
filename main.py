@@ -5,6 +5,12 @@ from database import connect_db
 conn=connect_db()
 if conn.is_connected():
     print("RESTAURANT DATABASE CONNECTED!")
+cursor=conn.cursor()
+cursor.execute("SELECT * FROM menu")
+result=cursor.fetchall()
+print(result)
+cursor.close()
+conn.close()
 class restro:
     def __init__(self):
         self.cart={}
@@ -154,6 +160,6 @@ class restro:
         print(f"CGST @2.5%: ₹{gst}")
         print(f"SGST @2.5%: ₹{gst}")
         print(f"GRAND TOTAL: ₹{grand_total}")    
-restaurant = restro()
-restaurant.display_menu()
-restaurant.food_cat()
+# restaurant = restro()
+# restaurant.display_menu()
+# restaurant.food_cat()
