@@ -30,16 +30,19 @@ class restro:
                             }
                 }
     def display_menu(self):
+        conn=connect_db()
+        cursor=conn.cursor()
+        cursor.execute("SELECT category, item_name, price From menu")
+        result=cursor.fetchall()
+        print("DATABASE RESULT:", result)
+        print("NUMBER OF ROWS:", len(result))
         print("="*60)
-        print(f"{"A-LA-CARTE":<60}: {"PRICE":<60}")
-        for categories,food in self.food_categories.items():
-
-            print(f"{categories}:")
-            print("="*60)
-            for foods,price in food.items():
-                print(f"{foods:<60}: ₹{price:<60}")
-                # cursor.execute(query, (category, item, price))
+        print("A-LA-CARTE".ljust(45), "PRICE")
         print("="*60)
+        for category,item,price in result:
+            print(f"{category}: {item:<35} {price}")
+        cursor.close()
+        conn.close()
     def id_maker(self):
         id_alpha=random.choice(string.ascii_uppercase)
         id_num=random.randint(100,999)
@@ -157,18 +160,3 @@ class restro:
 restaurant = restro()
 restaurant.display_menu()
 restaurant.food_cat()
-conn=connect_db()
-cursor=conn.cursor()
-query="""
-INSERT INTO menu (category, item_name, price)
-VALUES (%s, %s, %s)
-"""
-for category, food in restaurant.food_categories.items():
-    for item, price in food.items():
-        print(category, item, price)
-        cursor.execute(query,(category,item,price))
-conn.commit()
-cursor.execute("SELECT * FROM MENU")
-print(cursor.fetchall())
-cursor.close()
-conn.close()
