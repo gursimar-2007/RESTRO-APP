@@ -3,6 +3,7 @@ import string
 from datetime import datetime
 from database import connect_db
 from decimal import Decimal
+from cartier import display_cart
 # restaurant=restro()
 class restro:
     def __init__(self):
@@ -73,7 +74,7 @@ class restro:
                         self.receipt()
                         break
                     elif(again=='v'):
-                        self.display_cart()
+                        display_cart(self.cart,self.order_id)
                     elif(again=='d'):
                         self.remove_from_cart()
             else:
@@ -89,42 +90,44 @@ class restro:
     def get_food(self,category):
         conn=connect_db()
         cursor=conn.cursor()
-        cursor.execute("SELECT item_id, item_name, price, FROM menu WHERE category = %s",
+        cursor.execute("SELECT item_id, item_name, price FROM menu WHERE category = %s",
                        (category,)
                        )
         items=cursor.fetchall()
         cursor.close()
         conn.close()
         return items
-    def display_cart(self):
-        if not self.cart:
-            print("nothing in cart")
-            return
-        total=0
-        print(f"order id:{self.order_id}")
-        print("="*60)
-        print("cart")
-        total = Decimal("0.00")
-        for items,details in self.cart.items():
-            price=details["price"]
-            quantity=details["quantity"]
-            subtotal=price*quantity
-            print(f"{items:<10}: {quantity:<10} x ₹{price:<10} = ₹{subtotal:<10}")
-            total += subtotal 
-        # self.quantity=quantity
-        gst = total * Decimal("0.025")
-        print("="*60)
-        total += 2*gst
-        print("="*60)
-        print(f"CGST-₹{gst}")
-        print(f"SGST-₹{gst}")
-        print("="*60)
-        print(f"Grand Total: ₹{total}")
+    # def display_cart(self):
+    #     if not self.cart:
+    #         print("nothing in cart")
+    #         return
+    #     total=0
+    #     print(f"order id:{self.order_id}")
+    #     print("="*60)
+    #     print("cart")
+    #     total = Decimal("0.00")
+    #     for items,details in self.cart.items():
+    #         price=details["price"]
+    #         quantity=details["quantity"]
+    #         subtotal=price*quantity
+    #         print(f"{items:<10}: {quantity:<10} x ₹{price:<10} = ₹{subtotal:<10}")
+    #         total += subtotal 
+    #     # self.quantity=quantity
+    #     gst = total * Decimal("0.025")
+    #     print("="*60)
+    #     total += 2*gst
+    #     print("="*60)
+    #     print(f"CGST-₹{gst}")
+    #     print(f"SGST-₹{gst}")
+    #     print("="*60)
+    #     print(f"Grand Total: ₹{total}")
+        # print(self.cart)
     def add_to_cart(self, item_id,item, price):
         if item in self.cart:
             self.cart[item]["quantity"] += 1
         else:
             self.cart[item] = {
+                "item_id":item_id,
                 "price": price,
                 "quantity": 1
             }
@@ -132,7 +135,7 @@ class restro:
         if not self.cart:
             print("you cart is emptyy")
             return
-        self.display_cart()
+        display_cart(self.cart, self.order_id)
         item=input("enter the item you want to remove").lower()
         if item in self.cart:
             del self.cart[item]
