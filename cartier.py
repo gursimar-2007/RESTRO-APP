@@ -23,31 +23,23 @@ def display_cart(cart,order_id):
         print(f"SGST-₹{gst}")
         print("="*60)
         print(f"Grand Total: ₹{total}")
-# def add_to_cart(cart, item_id,item, price):
-#         if item in self.cart:
-#             self.cart[item]["quantity"] += 1
-#         else:
-#             self.cart[item] = {
-#                 "item_id":item_id,
-#                 "price": price,
-#                 "quantity": 1
-#             }
-# def remove_from_cart(self):
-#         if not self.cart:
-#             print("you cart is emptyy")
-#             return
-#         self.display_cart()
-#         item=input("enter the item you want to remove").lower()
-#         if item in self.cart:
-#             del self.cart[item]
-#             print(f"{item} has been removed from the cart")
-#         else:
-#             print(f"item not found in cart")
-#         if item in self.cart:
-#             self.cart[item]["quantity"] += 1
-#         else:
-#             self.cart[item] = {
-#                 "item_id":item_id,
-#                 "price": price,
-#                 "quantity": 1
-#             }
+def add_to_cart(cart, item_id,item, price):
+        if item in cart:
+            cart[item]["quantity"] += 1
+        else:
+            cart[item] = {
+                "item_id":item_id,
+                "price": price,
+                "quantity": 1
+            }
+def remove_from_cart(cart,order_id):
+    if not cart:
+        print("you cart is emptyy")
+        return
+    display_cart(cart, order_id)
+    item=input("enter the item you want to remove").lower()
+    if item in cart:
+        del cart[item]
+        print(f"{item} has been removed from the cart")
+    else:
+        print(f"item not found in cart")
