@@ -7,28 +7,7 @@ from decimal import Decimal
 class restro:
     def __init__(self):
         self.cart={}
-        self.order_id = self.id_maker()
-        self.food_categories={
-                    "pizza":{"pepperoni":250,
-                    "farmhouse":260,
-                    "pineapple":280,
-                    "margherita":150
-                    },
-                    "burger":{"peri peri veg whopper":140
-                              ,"Veg makhani burst":120,
-                              "peri peri cheese burger":160
-                            },
-                    "wraps":{
-                        "hot garlic wrap":160,
-                        "chicken wrap":180,
-                        "spicy chicken chipotle":130,
-                        "triple egg wrap":199
-                        },
-                    "momos":{"hot steaming":130
-                             ,"hot spicy fried":150
-                             ,"tandoori momos":120
-                            }
-                }
+        self.order_id = self.id_maker() 
     def display_menu(self):
         conn=connect_db()
         cursor=conn.cursor()
@@ -74,7 +53,7 @@ class restro:
             if self.choice in available_categories:
                 items=self.get_food(self.choice)
                 print(f"Availaible {self.choice}s:")
-                for i, (item, price) in enumerate(items, start=1):
+                for i, (item_id, item, price) in enumerate(items, start=1):
                     print(f"{i}. {item} - ₹{price}")
                 try:
                     food_chc=int(input("enter the index number of the food you want to order"))
@@ -85,9 +64,9 @@ class restro:
                 if (food_chc>i or food_chc<=0):
                     print("please enter a correct index")
                 else:
-                    item,price=items[food_chc-1]
+                    item_id,item,price=items[food_chc-1]
                     print(f"you selected {item} and the price is {price} and has been added to cart")
-                    self.add_to_cart(item, price)
+                    self.add_to_cart(item_id,item, price)
                     again=input("1.ENTER V TO SHOW CART\n2. ENTER Q TO QUIT\n3. ENTER D TO DELETE ANYTHING\n4. ENTER ANY OTHER KEY TO CONTINUE\n").lower()            
                     if(again=='q'):
                         print("thankyou for coming to the restro")
@@ -110,7 +89,7 @@ class restro:
     def get_food(self,category):
         conn=connect_db()
         cursor=conn.cursor()
-        cursor.execute("SELECT item_name, price FROM menu WHERE category = %s",
+        cursor.execute("SELECT item_id, item_name, price, FROM menu WHERE category = %s",
                        (category,)
                        )
         items=cursor.fetchall()
@@ -125,6 +104,7 @@ class restro:
         print(f"order id:{self.order_id}")
         print("="*60)
         print("cart")
+        total = Decimal("0.00")
         for items,details in self.cart.items():
             price=details["price"]
             quantity=details["quantity"]
@@ -132,7 +112,6 @@ class restro:
             print(f"{items:<10}: {quantity:<10} x ₹{price:<10} = ₹{subtotal:<10}")
             total += subtotal 
         # self.quantity=quantity
-        total = Decimal("0.00")
         gst = total * Decimal("0.025")
         print("="*60)
         total += 2*gst
@@ -141,7 +120,7 @@ class restro:
         print(f"SGST-₹{gst}")
         print("="*60)
         print(f"Grand Total: ₹{total}")
-    def add_to_cart(self, item, price):
+    def add_to_cart(self, item_id,item, price):
         if item in self.cart:
             self.cart[item]["quantity"] += 1
         else:
@@ -168,13 +147,13 @@ class restro:
         print(time)
         print(f"{"-"*10}{self.order_id}{"-"*10}")
         print("-"*60)
+        total = Decimal("0.00") 
         for items, details in self.cart.items():
             price = details["price"]
             quantity = details["quantity"]
             subtotal = price * quantity
             total += subtotal
             print(f"{items:<30} {quantity:<5} ₹{price:<8} ₹{subtotal}")
-        total = Decimal("0.00")
         gst = total * Decimal("0.025")
         grand_total = total + (2 * gst)
         print("-"*60)
