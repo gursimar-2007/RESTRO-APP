@@ -1,5 +1,6 @@
 from cartier import add_to_cart,remove_from_cart,display_cart
-def food_cat(cart, order_id, get_categories, get_food, receipt):
+from database import get_food,get_categories
+def food_cat(cart, order_id,receipt):
     # cart=[]
     while True:
         categories = get_categories()
@@ -9,6 +10,8 @@ def food_cat(cart, order_id, get_categories, get_food, receipt):
             print("thankyou for choosing our restro")
             break
         choice=any_choice.lower()    
+        categories = get_categories()
+        items = get_food(choice)
         if choice in available_categories:
             items=get_food(choice)
             print(f"Availaible {choice}s:")
@@ -30,7 +33,7 @@ def food_cat(cart, order_id, get_categories, get_food, receipt):
                 again=input("1.ENTER V TO SHOW CART\n2. ENTER Q TO QUIT\n3. ENTER D TO DELETE ANYTHING\n4. ENTER ANY OTHER KEY TO CONTINUE\n").lower()            
                 if(again=='q'):
                     print("thankyou for coming to the restro")
-                    receipt()
+                    receipt(cart, order_id)
                     break
                 elif(again=='v'):
                     display_cart(cart,order_id)
