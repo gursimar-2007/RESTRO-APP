@@ -4,6 +4,7 @@ from datetime import datetime
 from database import connect_db
 from decimal import Decimal
 from cartier import display_cart,add_to_cart,remove_from_cart
+from foodchooser import food_cat
 # restaurant=restro()
 class restro:
     def __init__(self):
@@ -41,44 +42,8 @@ class restro:
         id_alpha=random.choice(string.ascii_uppercase)
         id_num=random.randint(100,999)
         return f"{id_alpha}{id_num}"
-    def food_cat(self):
-        # cart=[]
-        while True:
-            categories = self.get_categories()
-            available_categories = [category[0] for category in categories]
-            any_choice=input("what do you wanna eat today")
-            if (any_choice=='q'):
-                print("thankyou for choosing our restro")
-                break
-            self.choice=any_choice.lower()    
-            if self.choice in available_categories:
-                items=self.get_food(self.choice)
-                print(f"Availaible {self.choice}s:")
-                for i, (item_id, item, price) in enumerate(items, start=1):
-                    print(f"{i}. {item} - ₹{price}")
-                try:
-                    food_chc=int(input("enter the index number of the food you want to order"))
-                except:
-                    print("please enter the index number of food item ")
-                self.item=item
-                print("please enter q to quit whenever you want")
-                if (food_chc>i or food_chc<=0):
-                    print("please enter a correct index")
-                else:
-                    item_id,item,price=items[food_chc-1]
-                    print(f"you selected {item} and the price is {price} and has been added to cart")
-                    add_to_cart(self.cart,item_id,item, price)
-                    again=input("1.ENTER V TO SHOW CART\n2. ENTER Q TO QUIT\n3. ENTER D TO DELETE ANYTHING\n4. ENTER ANY OTHER KEY TO CONTINUE\n").lower()            
-                    if(again=='q'):
-                        print("thankyou for coming to the restro")
-                        self.receipt()
-                        break
-                    elif(again=='v'):
-                        display_cart(self.cart,self.order_id)
-                    elif(again=='d'):
-                        remove_from_cart(self.cart,self.order_id)
-            else:
-                print("sorry we dont have this thing in our menu yet feel free to call the restro to make this")
+    def foodie(self):
+        food_cat()
     def get_categories(self):
         conn = connect_db()
         cursor = conn.cursor()
@@ -123,4 +88,10 @@ restaurant = restro()
 # restaurant.insert_menu()
 print(restaurant.get_categories())
 restaurant.display_menu()
-restaurant.food_cat()
+food_cat(
+    restaurant.cart,
+    restaurant.order_id,
+    restaurant.get_categories,
+    restaurant.get_food,
+    restaurant.receipt
+)
