@@ -1,15 +1,27 @@
 from cartier import add_to_cart,remove_from_cart,display_cart
 from database import get_food,get_categories
+from autocorrect import autocorrect
 def food_cat(cart, order_id,receipt):
     # cart=[]
     while True:
         categories = get_categories()
         available_categories = [category[0] for category in categories]
-        any_choice=input("what do you wanna eat today")
-        if (any_choice=='q'):
+        choice = input("What do you want to eat today? ").lower()
+
+        categories = get_categories()
+
+        # Convert database tuples into a simple list of strings
+        categories = [category[0] for category in categories]
+
+        choice = autocorrect(choice, categories)
+
+        if choice is None:
+            print("Category not recognised!")
+            continue
+        if (choice=='q'):
             print("thankyou for choosing our restro")
             break
-        choice=any_choice.lower()    
+        choice=choice.lower()    
         categories = get_categories()
         items = get_food(choice)
         if choice in available_categories:
