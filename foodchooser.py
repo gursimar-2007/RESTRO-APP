@@ -1,7 +1,7 @@
 from cartier import add_to_cart,remove_from_cart,display_cart
-from database import get_food,get_categories
+from database import get_food,get_categories,save_order
 from autocorrect import autocorrect
-def food_cat(cart, order_id,receipt):
+def food_cat(cart, order_id,receipt,save_order):
     # cart=[]
     while True:
         categories = get_categories()
@@ -10,6 +10,15 @@ def food_cat(cart, order_id,receipt):
         choice = input("What do you want to eat today? ").strip().lower()
         
         if choice == 'q':
+            if cart:
+                if save_order(cart, order_id):
+                    receipt(cart, order_id)
+                    cart.clear()
+                else:
+                    print("Order could not be saved. Your cart is still available.")
+            else:
+                print("Your cart is empty.")
+        
             print("Thank you for choosing our restro")
             break
         
@@ -51,9 +60,12 @@ def food_cat(cart, order_id,receipt):
                 print(f"you selected {item} and the price is {price} and has been added to cart")
                 add_to_cart(cart,item_id,item, price)
                 again=input("1.ENTER V TO SHOW CART\n2. ENTER Q TO QUIT\n3. ENTER D TO DELETE ANYTHING\n4. ENTER ANY OTHER KEY TO CONTINUE\n").lower()            
-                if(again=='q'):
-                    print("thankyou for coming to the restro")
-                    receipt(cart, order_id)
+                if again == 'q':
+                    if save_order(cart, order_id):
+                        receipt(cart, order_id)
+                        cart.clear()
+                    else:
+                        print("Order could not be saved. Your cart is still available.")
                     break
                 elif(again=='v'):
                     display_cart(cart,order_id)

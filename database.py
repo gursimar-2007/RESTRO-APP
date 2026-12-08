@@ -1,5 +1,6 @@
 
 import mysql.connector
+from datetime import datetime
 
 def connect_db():
     conn = mysql.connector.connect(
@@ -52,4 +53,45 @@ def get_menu():
         cursor.close()
         conn.close()
         return result
-        
+
+def save_order(cart,order_id):
+    conn = connect_db()
+    cursor = conn.cursor()
+    try:
+        total=0
+        for items,details in cart.items():
+            price=details["price"]
+            quantity=details["quantity"]
+            total+=price*quantity
+        current_time = datetime.now()
+        query="""
+        INSERT INTO orders(order_id,order_date,grand_total,status)
+        VALUES(%s, %s, %s ,%s)  
+        """
+        values = (order_id, current_time, total, "Pending")
+        cursor.execute(query, values)
+        for items, details in cart.items():
+            item_id = details["item_id"]
+            price = details["price"]
+            quantity = details["quantity"]
+
+            item_query = """
+            INSERT INTO order_items
+            (order_id, item_id, price_at_purchase, quantity)
+            VALUES (%s, %s, %s, %s)
+            """
+
+            item_values = (order_id, item_id, price, quantity)
+
+            cursor.execute(item_query, item_values)
+        conn.commit()
+        return True
+    except Exception as e:
+        conn.rollback()
+        return False
+        print("order could not be saved:",e)
+    finally:
+        cursor.close()
+        conn.close()
+
+
