@@ -6,29 +6,37 @@ def food_cat(cart, order_id,receipt):
     while True:
         categories = get_categories()
         available_categories = [category[0] for category in categories]
-        choice = input("What do you want to eat today? ").lower()
-
-        categories = get_categories()
-
-        # Convert database tuples into a simple list of strings
-        categories = [category[0] for category in categories]
-
-        choice = autocorrect(choice, categories)
-
+        
+        choice = input("What do you want to eat today? ").strip().lower()
+        
+        if choice == 'q':
+            print("Thank you for choosing our restro")
+            break
+        
+        choice = autocorrect(choice, available_categories)
+        
         if choice is None:
             print("Category not recognised!")
             continue
-        if (choice=='q'):
-            print("thankyou for choosing our restro")
-            break
-        choice=choice.lower()    
-        categories = get_categories()
+        
         items = get_food(choice)
         if choice in available_categories:
             items=get_food(choice)
             print(f"Availaible {choice}s:")
             for i, (item_id, item, price) in enumerate(items, start=1):
                 print(f"{i}. {item} - ₹{price}")
+            food_names = [item[1] for item in items]
+            food_choice = input("Enter the food item you want: ").strip().lower()
+            food_choice = autocorrect(food_choice, food_names)
+            if food_choice is None:
+                print("Food item not recognised!")
+                continue
+            # Find the complete database record
+            selected_item = next(
+                item for item in items if item[1] == food_choice
+            )
+
+            item_id, item, price = selected_item
             try:
                 food_chc=int(input("enter the index number of the food you want to order"))
             except:
