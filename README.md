@@ -1,5 +1,5 @@
+
 # RESTRO-APP
-# 🍽️ RESTRO-APP
 
 A command-line restaurant ordering and billing application built using Python and MySQL.
 
