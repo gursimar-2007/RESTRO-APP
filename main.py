@@ -8,6 +8,6 @@ class restro:
         self.order_id = id_maker()
 
 restaurant = restro()
-
+customer_name=input("enter your name").strip()
 display_menu()
-food_cat(restaurant.cart, restaurant.order_id, receipt)
+food_cat(restaurant.cart, restaurant.order_id, receipt,customer_name)

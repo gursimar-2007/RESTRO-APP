@@ -1,4 +1,5 @@
 from decimal import Decimal
+# from main import customer_name
 def display_cart(cart,order_id):
         if not cart:
             print("nothing in cart")
@@ -6,6 +7,8 @@ def display_cart(cart,order_id):
         total=0
         print(f"order id:{order_id}")
         print("="*60)
+        # print(customer_name)
+        # print("="*60)
         print("cart")
         total = Decimal("0.00")
         for items,details in cart.items():

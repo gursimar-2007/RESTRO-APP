@@ -54,7 +54,7 @@ def get_menu():
         conn.close()
         return result
 
-def save_order(cart,order_id):
+def save_order(cart,order_id,customer_name):
     conn = connect_db()
     cursor = conn.cursor()
     try:
@@ -65,10 +65,10 @@ def save_order(cart,order_id):
             total+=price*quantity
         current_time = datetime.now()
         query="""
-        INSERT INTO orders(order_id,order_date,grand_total,status)
-        VALUES(%s, %s, %s ,%s)  
+        INSERT INTO orders(order_id,customer_name,order_date,grand_total,status)
+        VALUES(%s, %s, %s ,%s ,%s)  
         """
-        values = (order_id, current_time, total, "Pending")
+        values = (order_id, customer_name,current_time, total, "Pending")
         cursor.execute(query, values)
         for items, details in cart.items():
             item_id = details["item_id"]
@@ -81,15 +81,15 @@ def save_order(cart,order_id):
             VALUES (%s, %s, %s, %s)
             """
 
-            item_values = (order_id, item_id, price, quantity)
+            item_values = (order_id,item_id, price, quantity)
 
             cursor.execute(item_query, item_values)
         conn.commit()
         return True
-    except Exception as e:
-        conn.rollback()
-        return False
-        print("order could not be saved:",e)
+    # except Exception as e:
+    #     conn.rollback()
+    #     print("order could not be saved:",e)
+    #     return False
     finally:
         cursor.close()
         conn.close()
