@@ -5,7 +5,7 @@ A command-line restaurant ordering and billing application built using Python an
 
 RESTRO-APP allows customers to browse food categories, select items, manage their cart, and place orders. It automatically generates bills and stores customer orders in a MySQL relational database.
 
-## ✨ Features
+## Features
 
 - **Dynamic Menu:** Displays food categories and items from the MySQL database.
 - **Food Selection:** Select food items using their index numbers.
@@ -16,14 +16,14 @@ RESTRO-APP allows customers to browse food categories, select items, manage thei
 - **MySQL Integration:** Stores orders and individual order items.
 - **Order Status:** Maintains order status in the database.
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - Python
 - MySQL
 - MySQL Connector/Python
 - Git and GitHub
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 RESTRO-APP/
@@ -42,7 +42,7 @@ RESTRO-APP/
 └── README.md
 ```
 
-## ⚙️ Installation & Setup
+## Installation & Setup
 
 ### 1. Clone the repository
 
@@ -83,7 +83,7 @@ Run this only when the menu has not already been populated.
 python main.py
 ```
 
-## 🗄️ Database Design
+## Database Design
 
 The application uses three main relational tables:
 
@@ -95,7 +95,7 @@ The application uses three main relational tables:
 
 Foreign keys connect orders to their respective order items and menu entries.
 
-## 📸 Screenshots
+## Screenshots
 
 Screenshots demonstrating the application's workflow:
 MENU:-
@@ -105,7 +105,7 @@ ORDER-HISTORY SAVER:-
 <!-- Add screenshots here -->
 BILLING-IMAGE
 <img width="715" height="390" alt="billing-image" src="https://github.com/user-attachments/assets/a83a29f0-82b5-432f-ab20-880e2119a456" />
-## 🚀 Future Improvements
+## Future Improvements
 
 - Graphical user interface
 - Customer order history
@@ -113,7 +113,7 @@ BILLING-IMAGE
 - Order status management
 - Improved input validation
 
-## 👨‍💻 Author
+## Author
 
 **Gursimar Singh**
 
